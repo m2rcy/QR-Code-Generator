@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QrStudio</title>
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <link rel="shortcut icon" href="assets/app.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-left">
+            <button type="button" class="guide-btn" id="btnGuide" title="How to use QrStudio">
+                <span class="guide-dot">?</span>
+                <span>Guide</span>
+            </button>
+        </div>
+        <div class="topbar-spacer"></div>
+        <div class="topbar-actions">
+            <button type="button" class="btn btn-secondary" id="btnCopyPng" title="Ctrl + Shift + C">Copy PNG</button>
+            <button type="button" class="btn btn-secondary" id="btnExportSvg">SVG</button>
+            <button type="button" class="btn btn-primary" id="btnExportPng">Export PNG</button>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <aside class="sidebar">
+            <div class="seg-tabs" id="sidebarTabs">
+                <div class="seg-indicator" id="segIndicator"></div>
+                <button type="button" class="seg-btn active" data-tab="0">Data</button>
+                <button type="button" class="seg-btn" data-tab="1">Style</button>
+                <button type="button" class="seg-btn" data-tab="2">Logo</button>
+                <button type="button" class="seg-btn" data-tab="3">Scan</button>
+            </div>
+
+            <!-- TAB 0: DATA / CONTENT -->
+            <div class="tab-panel active" id="tabPanel0">
+                <section class="panel-group">
+                    <div class="group-label">QR MODE</div>
+                    <div class="pill-row" id="modePills">
+                        <button type="button" data-val="url" class="pill active">URL / Text</button>
+                        <button type="button" data-val="wifi" class="pill">Wi-Fi</button>
+                        <button type="button" data-val="mail" class="pill">Email</button>
+                    </div>
+                </section>
+
+                <div id="modeUrlBox" class="mode-box">
+                    <section class="panel-group">
+                        <div class="group-label">CONTENT / LINK</div>
+                        <textarea id="txtUrl" class="textarea-input" rows="3" spellcheck="false" placeholder="https://github.com/m2rcy">https://github.com/m2rcy</textarea>
+                    </section>
+                </div>
+
+                <div id="modeWifiBox" class="mode-box hidden">
+                    <section class="panel-group">
+                        <div class="group-label">NETWORK NAME (SSID)</div>
+                        <input type="text" id="txtWifiSsid" class="text-input" placeholder="MyWiFi" />
+                    </section>
+                    <section class="panel-group">
+                        <div class="group-label">PASSWORD</div>
+                        <input type="text" id="txtWifiPass" class="text-input" placeholder="Password123" />
+                    </section>
+                    <section class="panel-group">
+                        <div class="group-label">SECURITY</div>
+                        <div class="pill-row" id="wifiSecPills">
+                            <button type="button" data-val="WPA" class="pill active">WPA/WPA2</button>
+                            <button type="button" data-val="WEP" class="pill">WEP</button>
+                            <button type="button" data-val="nopass" class="pill">Open</button>
+                        </div>
+                    </section>
+                </div>
+
+                <div id="modeMailBox" class="mode-box hidden">
+                    <section class="panel-group">
+                        <div class="group-label">EMAIL ADDRESS</div>
+                        <input type="text" id="txtMailTo" class="text-input" placeholder="hello@example.com" />
+                    </section>
+                    <section class="panel-group">
+                        <div class="group-label">SUBJECT</div>
+                        <input type="text" id="txtMailSub" class="text-input" placeholder="Hello!" />
+                    </section>
+                </div>
+
+                <section class="panel-group">
+                    <div class="group-label">ERROR CORRECTION (HIGHER = BETTER FOR LOGO)</div>
+                    <div class="pill-row" id="eccPills">
+                        <button type="button" data-val="L" class="pill">L (7%)</button>
+                        <button type="button" data-val="M" class="pill">M (15%)</button>
+                        <button type="button" data-val="Q" class="pill">Q (25%)</button>
+                        <button type="button" data-val="H" class="pill active">H (30%)</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- TAB 1: STYLE -->
+            <div class="tab-panel" id="tabPanel1">
+                <section class="panel-group">
+                    <div class="group-label">PRESETS</div>
+                    <div class="preset-grid" id="colorPresets"></div>
+                </section>
+
+                <section class="panel-group">
+                    <div class="group-label">MODULE SHAPE</div>
+                    <div class="pill-row" id="dotPills">
+                        <button type="button" data-val="square" class="pill active">Square</button>
+                        <button type="button" data-val="rounded" class="pill">Rounded</button>
+                        <button type="button" data-val="dots" class="pill">Dots</button>
+                        <button type="button" data-val="diamond" class="pill">Diamond</button>
+                    </div>
+                </section>
+
+                <section class="panel-group">
+                    <div class="group-label">CORNER EYES</div>
+                    <div class="pill-row" id="eyePills">
+                        <button type="button" data-val="sharp" class="pill active">Sharp</button>
+                        <button type="button" data-val="rounded" class="pill">Rounded</button>
+                        <button type="button" data-val="circle" class="pill">Circle</button>
+                    </div>
+                </section>
+
+                <section class="panel-group">
+                    <div class="group-label">COLORS</div>
+                    <div class="color-row">
+                        <label class="color-chip"><span>FG</span><input type="color" id="clrFg" value="#FFFFFF" /></label>
+                        <label class="color-chip"><span>FG 2</span><input type="color" id="clrFg2" value="#38BDF8" /></label>
+                        <label class="color-chip"><span>BG</span><input type="color" id="clrBg" value="#09090B" /></label>
+                    </div>
+                    <label class="toggle-row">
+                        <span>2-Color Gradient Modules</span>
+                        <input type="checkbox" id="chkGradient" />
+                        <span class="toggle-track"></span>
+                    </label>
+                </section>
+
+                <section class="panel-group">
+                    <div class="group-label-row">
+                        <span class="group-label">MARGIN</span>
+                        <div class="stepper" data-target="margin">
+                            <button type="button" class="step-btn" data-delta="-1">−</button>
+                            <input type="number" id="numMargin" class="inline-num" min="0" max="10" value="3" />
+                            <button type="button" class="step-btn" data-delta="1">+</button>
+                        </div>
+                    </div>
+                    <div class="pill-row" id="resPills">
+                        <button type="button" data-val="512" class="pill">512px</button>
+                        <button type="button" data-val="1024" class="pill active">1024px</button>
+                        <button type="button" data-val="2048" class="pill">2048px</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- TAB 2: LOGO -->
+            <div class="tab-panel" id="tabPanel2">
+                <section class="panel-group">
+                    <div class="group-label">CENTER LOGO</div>
+                    <div class="row-2">
+                        <label class="btn btn-primary" style="flex:1;">
+                            Upload Logo
+                            <input type="file" id="fileLogo" accept="image/*" hidden />
+                        </label>
+                        <button type="button" class="btn btn-secondary" id="btnRemoveLogo">Remove</button>
+                    </div>
+                </section>
+
+                <section class="panel-group">
+                    <div class="group-label">LOGO FRAME</div>
+                    <div class="pill-row" id="logoShapePills">
+                        <button type="button" data-val="square" class="pill active">Square</button>
+                        <button type="button" data-val="rounded" class="pill">Rounded</button>
+                        <button type="button" data-val="circle" class="pill">Circle</button>
+                    </div>
+                </section>
+
+                <section class="panel-group">
+                    <div class="group-label-row">
+                        <span class="group-label">LOGO SIZE</span>
+                        <div class="stepper" data-target="logoSize">
+                            <button type="button" class="step-btn" data-delta="-2">−</button>
+                            <input type="number" id="numLogoSize" class="inline-num" min="12" max="32" value="22" />
+                            <span class="unit">%</span>
+                            <button type="button" class="step-btn" data-delta="2">+</button>
+                        </div>
+                    </div>
+                    <input type="range" id="rngLogoSize" class="slider" min="12" max="32" value="22" />
+                </section>
+
+                <section class="panel-group">
+                    <label class="toggle-row">
+                        <span>Preview Scan Laser Effect</span>
+                        <input type="checkbox" id="chkLaser" checked />
+                        <span class="toggle-track"></span>
+                    </label>
+                </section>
+            </div>
+
+            <!-- TAB 3: QR SCANNER -->
+            <div class="tab-panel" id="tabPanel3">
+                <section class="panel-group">
+                    <div class="group-label">DECODE QR FROM IMAGE OR CLIPBOARD</div>
+                    <label class="drop-zone" id="scanDropZone">
+                        <span>Drop QR image here, click to browse, or press Ctrl+V</span>
+                        <input type="file" id="fileScan" accept="image/*" hidden />
+                    </label>
+                </section>
+
+                <section class="panel-group">
+                    <div class="group-label">DECODED RESULT</div>
+                    <textarea id="txtScanOut" class="textarea-input mono" rows="4" readonly placeholder="Decoded QR content will appear here..."></textarea>
+                    <div class="row-2">
+                        <button type="button" class="btn btn-secondary" id="btnCopyScan" style="flex:1;">Copy Text</button>
+                        <button type="button" class="btn btn-primary" id="btnOpenScan" style="flex:1;">Open Link</button>
+                    </div>
+                </section>
+            </div>
+        </aside>
+
+        <!-- Center Animated Stage -->
+        <section class="stage">
+            <canvas id="bgParticles" class="stage-particles" aria-hidden="true"></canvas>
+
+            <div class="qr-card-wrap" id="qrCardWrap">
+                <div class="qr-frame" id="qrFrame">
+                    <canvas id="qrPreviewCanvas" class="qr-canvas"></canvas>
+                    <div class="qr-sheen" id="qrSheen" aria-hidden="true"></div>
+                    <div class="scan-laser" id="scanLaser" aria-hidden="true"></div>
+                </div>
+                <div class="qr-meta" id="qrMeta">Version 2 · 25×25 · ECC H</div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Animated Guide Modal -->
+    <div class="guide-backdrop" id="guideModal" aria-hidden="true">
+        <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+            <div class="guide-header">
+                <div class="guide-title-wrap">
+                    <img src="assets/icon.png" alt="QrStudio" class="guide-avatar" />
+                    <div>
+                        <h2 id="guideTitle">QrStudio Guide</h2>
+                        <p>Offline QR Code Studio &amp; Instant Scanner</p>
+                    </div>
+                </div>
+                <button type="button" class="guide-close" id="btnCloseGuide" aria-label="Close">✕</button>
+            </div>
+
+            <div class="guide-grid">
+                <div class="guide-card">
+                    <span class="guide-step">01 · DATA</span>
+                    <h3>Create Any QR</h3>
+                    <p>Switch between <b>URL / Text</b>, <b>Wi-Fi</b>, or <b>Email</b>. Use <b>H (30%)</b> error correction when placing a logo in the center.</p>
+                </div>
+                <div class="guide-card">
+                    <span class="guide-step">02 · STYLE</span>
+                    <h3>Shape &amp; Color</h3>
+                    <p>Customize module shapes (Square, Rounded, Dots, Diamond), corner eyes, 2-color gradients, margin, and export resolution up to <b>2048px</b>.</p>
+                </div>
+                <div class="guide-card">
+                    <span class="guide-step">03 · LOGO</span>
+                    <h3>Brand Center</h3>
+                    <p>Upload any PNG/JPG/SVG logo. Protective background padding is added automatically so the QR stays fast to scan.</p>
+                </div>
+                <div class="guide-card">
+                    <span class="guide-step">04 · SCAN</span>
+                    <h3>Decode Instantly</h3>
+                    <p>Drop a QR image in the Scan tab or press <b>Ctrl + V</b> anywhere in the app to decode a clipboard screenshot automatically.</p>
+                </div>
+            </div>
+
+            <div class="guide-footer">
+                <div class="guide-keys">
+                    <span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> Copy PNG</span>
+                    <span><kbd>Ctrl</kbd>+<kbd>V</kbd> Paste to Scan</span>
+                    <span><kbd>Esc</kbd> Close</span>
+                </div>
+                <button type="button" class="btn btn-primary" id="btnGuideGotIt">Got it</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/qrcode.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
