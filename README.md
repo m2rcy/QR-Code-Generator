@@ -1,5 +1,7 @@
 # QrStudio
 
+**Js and vibe coded QR Code Generator**
+
 A fast, compact, zero-dependency **QR Code Generator & Scanner** built with pure JavaScript, Canvas/SVG rendering, and a lightweight Windows desktop launcher (`QrStudio.exe`).
 
 No external libraries, no telemetry, no build tools required — works **100% offline**.
